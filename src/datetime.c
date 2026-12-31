@@ -315,6 +315,6 @@ void fprintf_DateTime(FILE* f, DateTime x){
 		fprintf(f, "%s", tmpstring);
 		free(tmpstring);
 	} else {
-		fprintf(f, "DateTime_not_valid");
+		fprintf(f, "DateTime_not_valid\n");
 	}
 }

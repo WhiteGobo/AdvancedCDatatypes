@@ -216,22 +216,17 @@ Duration Date_sub(Date first, Date second){
 	int64_t delta_day = 0;
 	while (first.year < second.year){
 		delta_day -= increase_year(&first);
-		fprintf(stderr, "increase year %d\n", delta_day);
 	}
 	while (first.year > second.year){
 		delta_day += decrease_year(&first);
-		fprintf(stderr, "decrease year %d\n", delta_day);
 	}
 	while (first.month < second.month){
 		delta_day -= increase_month(&first);
-		fprintf(stderr, "increase month %d\n", delta_day);
 	}
 	while (first.month > second.month){
 		delta_day += decrease_month(&first);
-		fprintf(stderr, "decrease month %d\n", delta_day);
 	}
 	delta_day += first.day - second.day;
-		fprintf(stderr, "change_days %d\n", delta_day);
 	delta_minutes = delta_day*24*60;
 	return Duration_from_minutes(delta_minutes);
 }
@@ -344,6 +339,6 @@ void fprintf_Date(FILE* f, Date x){
 		fprintf(f, "%s", tmpstring);
 		free(tmpstring);
 	} else {
-		fprintf(f, "Date_not_valid");
+		fprintf(f, "Date_not_valid\n");
 	}
 }
